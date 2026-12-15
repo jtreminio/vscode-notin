@@ -1,0 +1,45 @@
+{
+  "name": "vscode-notin",
+  "displayName": "NotIn Comments",
+  "description": "Keep bracket auto-closing in code and skip it in comments.",
+  "publisher": "jtreminio",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node --test test/pairs.test.js",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "2.32.0"
+  },
+  "author": "Juan Treminio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jtreminio/vscode-notin.git"
+  },
+  "homepage": "https://github.com/jtreminio/vscode-notin#readme",
+  "bugs": {
+    "url": "https://github.com/jtreminio/vscode-notin/issues"
+  },
+  "keywords": [
+    "comments",
+    "brackets",
+    "parentheses",
+    "braces",
+    "auto-closing"
+  ]
+}
