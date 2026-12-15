@@ -1,3 +1,7 @@
 test/**
 .gitignore
 *.vsix
+dist/test/**
+*.ts
+tsconfig.json
+biome.json

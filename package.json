@@ -3,7 +3,7 @@
   "displayName": "NotIn Comments",
   "description": "Keep bracket auto-closing in code and skip it in comments.",
   "publisher": "jtreminio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -15,16 +15,24 @@
   "activationEvents": [
     "onLanguage"
   ],
-  "main": "./extension.js",
+  "main": "./dist/extension.js",
   "scripts": {
-    "test": "node --test test/pairs.test.js",
-    "package": "vsce package"
+    "check": "biome check --error-on-warnings *.ts test && tsc --noEmit",
+    "build": "biome check --write --error-on-warnings *.ts test && tsc",
+    "test": "npm run build && node --test dist/test/pairs.test.js",
+    "test:integration": "npm run build && bash test/integration.sh",
+    "vscode:prepublish": "npm test",
+    "package": "vsce package --out vscode-notin.vsix"
   },
   "dependencies": {
     "jsonc-parser": "3.3.1"
   },
   "devDependencies": {
-    "@vscode/vsce": "2.32.0"
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.100.0",
+    "@vscode/vsce": "2.32.0",
+    "typescript": "5.9.3"
   },
   "author": "Juan Treminio",
   "repository": {
